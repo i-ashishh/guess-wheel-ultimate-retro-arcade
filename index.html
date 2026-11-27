@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00F0FF">
+  <title>GUESS//WHEEL: THE ULTIMATE RETRO ARCADE</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gridCyan">
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="arcade-cabinet" id="arcade-cabinet">
+    <header class="cabinet-header">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">GUESS<span class="slash">//</span>WHEEL</div>
+          <div class="brand-sub" id="brand-sub">THE ULTIMATE RETRO ARCADE // AMUSEMENT ONLY</div>
+        </div>
+        <div class="header-actions" id="header-actions">
+          <button class="btn-mini" id="btn-pause-top" type="button">PAUSE</button>
+          <button class="btn-mini" id="btn-sound-top" type="button">SFX: ON</button>
+          <button class="btn-mini" id="btn-menu-top" type="button">MENU</button>
+        </div>
+      </div>
+
+      <div class="hud-strip" id="hud-strip">
+        <div class="hud-cell"><span class="hud-label">MODE</span><span class="hud-val cyan" id="hud-mode">CLASSIC</span></div>
+        <div class="hud-cell"><span class="hud-label">ROUND</span><span class="hud-val yellow" id="hud-round">01/25</span></div>
+        <div class="hud-cell"><span class="hud-label">CREDITS</span><span class="hud-val" id="hud-credits">1000</span></div>
+        <div class="hud-cell"><span class="hud-label">STREAK</span><span class="hud-val cyan" id="hud-streak">0</span></div>
+        <div class="hud-cell"><span class="hud-label">MULTIPLIER</span><span class="hud-val streak-hot" id="hud-mult">x1</span></div>
+      </div>
+    </header>
+
+    <!-- 1. INSERT COIN / SPLASH SCREEN -->
+    <section id="screen-start" class="screen" tabindex="0" aria-label="Insert Coin Splash Screen">
+      <div class="splash-logo">GUESS<span style="color:var(--cyan);">//</span>WHEEL</div>
+      <div class="splash-edition">THE ULTIMATE RETRO ARCADE</div>
+      <div class="insert-coin-blink">
+        ★ INSERT COIN ★<br>
+        [ CLICK OR PRESS ENTER TO START ]
+      </div>
+      <div class="amusement-note">
+        ALL CREDITS ARE VIRTUAL &amp; FOR AMUSEMENT ONLY // NO CASH VALUE<br>
+        OFFLINE READY // LOCAL RECORDS ONLY
+      </div>
+    </section>
+
+    <!-- 2. MAIN MENU -->
+    <section id="screen-menu" class="screen hidden">
+      <div class="panel panel-yellow">
+        <div class="panel-title">MAIN ARCADE MENU</div>
+        <div class="grid-2">
+          <button class="card-btn" id="menu-play-btn" type="button">
+            <span class="card-title">► PLAY ARCADE</span>
+            <span class="card-desc">Choose from 6 game modes, 9 trivia categories, and 4 difficulty levels.</span>
+          </button>
+          <button class="card-btn" id="menu-daily-btn" type="button">
+            <span class="card-title">★ DAILY CHALLENGE</span>
+            <span class="card-desc" id="daily-status-desc">Play today's deterministic 10-round challenge.</span>
+          </button>
+          <button class="card-btn" id="menu-stats-btn" type="button">
+            <span class="card-title">■ STATISTICS &amp; RECORDS</span>
+            <span class="card-desc">View accuracy, streaks, category mastery, and personal bests.</span>
+          </button>
+          <button class="card-btn" id="menu-ach-btn" type="button">
+            <span class="card-title">◆ ACHIEVEMENTS &amp; UNLOCKS</span>
+            <span class="card-desc">Track trophies and unlock retro wheel themes with virtual credits.</span>
+          </button>
+          <button class="card-btn" id="menu-settings-btn" type="button">
+            <span class="card-title">⚙ SETTINGS &amp; SAVE DATA</span>
+            <span class="card-desc">Audio mixer, CRT effects, reduced motion, export/import, reset.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GAME MODE SELECTOR -->
+    <section id="screen-mode" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">SELECT GAME MODE</div>
+        <div class="grid-2" id="mode-grid"></div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-arcade btn-dark" id="mode-back-btn" type="button">BACK</button>
+        <button class="btn-arcade btn-cyan" id="mode-next-btn" type="button">NEXT: CATEGORY</button>
+      </div>
+    </section>
+
+    <!-- 4. CATEGORY SELECTOR -->
+    <section id="screen-category" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">SELECT CATEGORY</div>
+        <div class="grid-3" id="category-grid"></div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-arcade btn-dark" id="cat-back-btn" type="button">BACK</button>
+        <button class="btn-arcade btn-cyan" id="cat-next-btn" type="button">NEXT: DIFFICULTY</button>
+      </div>
+    </section>
+
+    <!-- 5. DIFFICULTY SELECTOR -->
+    <section id="screen-difficulty" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">SELECT DIFFICULTY</div>
+        <div class="grid-2" id="difficulty-grid"></div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-arcade btn-dark" id="diff-back-btn" type="button">BACK</button>
+        <button class="btn-arcade btn-green" id="diff-start-btn" type="button">START GAME</button>
+      </div>
+    </section>
+
+    <!-- 6. QUESTION SCREEN -->
+    <section id="screen-question" class="screen hidden">
+      <div class="panel panel-magenta">
+        <div class="q-meta-row">
+          <span class="badge-tag" id="q-badge-num">Q.01/25</span>
+          <span class="badge-tag" id="q-badge-cat">SCIENCE</span>
+          <span class="badge-tag diff" id="q-badge-diff">NORMAL</span>
+          <span class="badge-tag timer hidden" id="q-badge-timer">120S</span>
+        </div>
+        <div class="q-text" id="q-text">LOADING QUESTION...</div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-arcade btn-magenta" id="btn-continue" type="button">CONTINUE TO WHEEL</button>
+      </div>
+      <div class="key-hint">PRESS ENTER TO CONTINUE</div>
+    </section>
+
+    <!-- 7. SPINNING WHEEL SCREEN -->
+    <section id="screen-wheel" class="screen hidden">
+      <div class="wheel-layout">
+        <div class="wheel-status-bar">
+          <span id="wheel-speed-status">STATUS: READY</span>
+          <span id="wheel-timer-status" class="hidden">TIME: 120S</span>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="pointer-wrap">
+            <div class="pointer-triangle" id="wheel-pointer"></div>
+          </div>
+          <div class="wheel-canvas-frame" id="wheel-canvas-frame">
+            <canvas id="wheel-canvas" width="520" height="520" aria-label="Six-sector trivia answer wheel"></canvas>
+          </div>
+        </div>
+
+        <div id="wheel-hint-banner" class="hint-banner hidden"></div>
+
+        <div class="powerup-bar" id="powerup-bar"></div>
+
+        <div class="controls-row">
+          <button class="btn-arcade btn-green" id="btn-run" type="button">[ RUN ]</button>
+          <button class="btn-arcade btn-red" id="btn-stop" type="button" disabled>[ STOP ]</button>
+        </div>
+        <div class="key-hint">SPACE = RUN / STOP &nbsp;|&nbsp; P = PAUSE</div>
+      </div>
+    </section>
+
+    <!-- 8. RESULT SCREEN -->
+    <section id="screen-result" class="screen hidden">
+      <div class="panel panel-yellow">
+        <div class="result-verdict" id="res-verdict">★ JACKPOT ★</div>
+        <div class="result-grid">
+          <div class="res-box">
+            <div class="res-box-label">YOUR SELECTED SECTOR</div>
+            <div class="res-box-val" id="res-selected">--</div>
+          </div>
+          <div class="res-box">
+            <div class="res-box-label">CORRECT ANSWER</div>
+            <div class="res-box-val" id="res-correct">--</div>
+          </div>
+          <div class="res-box">
+            <div class="res-box-label">CREDIT CHANGE</div>
+            <div class="res-box-val" id="res-credit-change">+100 CR</div>
+          </div>
+          <div class="res-box">
+            <div class="res-box-label">STREAK &amp; MULTIPLIER</div>
+            <div class="res-box-val" id="res-streak-mult">1 (x1)</div>
+          </div>
+        </div>
+        <div class="explanation-box">
+          <div id="res-explanation">Explanation text.</div>
+          <div class="explanation-source" id="res-source"></div>
+        </div>
+        <div class="controls-row">
+          <button class="btn-arcade btn-yellow" id="btn-next" type="button">NEXT QUESTION >></button>
+        </div>
+      </div>
+      <div class="key-hint">PRESS ENTER FOR NEXT QUESTION</div>
+    </section>
+
+    <!-- 9. PAUSE SCREEN -->
+    <section id="screen-pause" class="screen hidden">
+      <div class="panel panel-yellow" style="text-align:center;">
+        <div class="panel-title">GAME PAUSED</div>
+        <p style="font-size:10px; line-height:1.8; color:var(--cyan); margin-bottom:18px;">
+          TIMERS AND WHEEL MOTION ARE SUSPENDED.
+        </p>
+        <div class="controls-row">
+          <button class="btn-arcade btn-green" id="btn-resume" type="button">RESUME</button>
+          <button class="btn-arcade btn-red" id="btn-quit-session" type="button">END SESSION</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. STATISTICS SCREEN -->
+    <section id="screen-stats" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">PLAYER STATISTICS &amp; RECORDS</div>
+        <div class="scroll-box" id="stats-content"></div>
+      </div>
+      <button class="btn-arcade btn-dark" id="stats-back-btn" type="button">BACK TO MENU</button>
+    </section>
+
+    <!-- 11. ACHIEVEMENTS & UNLOCKS SCREEN -->
+    <section id="screen-achievements" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">ACHIEVEMENTS &amp; VIRTUAL UNLOCKS</div>
+        <div class="scroll-box" id="ach-content"></div>
+      </div>
+      <button class="btn-arcade btn-dark" id="ach-back-btn" type="button">BACK TO MENU</button>
+    </section>
+
+    <!-- 12. SETTINGS SCREEN -->
+    <section id="screen-settings" class="screen hidden">
+      <div class="panel">
+        <div class="panel-title">SETTINGS &amp; LOCAL DATA</div>
+        <div class="scroll-box" id="settings-content"></div>
+      </div>
+      <button class="btn-arcade btn-dark" id="settings-back-btn" type="button">BACK TO MENU</button>
+    </section>
+
+    <!-- 13. FINAL SESSION SUMMARY -->
+    <section id="screen-summary" class="screen hidden">
+      <div class="panel panel-yellow">
+        <div class="panel-title" id="summary-title">SESSION COMPLETE!</div>
+        <div id="summary-content"></div>
+        <div class="controls-row" style="margin-top:16px;">
+          <button class="btn-arcade btn-green" id="summary-replay-btn" type="button">PLAY AGAIN</button>
+          <button class="btn-arcade btn-cyan" id="summary-menu-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cabinet-footer">
+      GUESS//WHEEL: THE ULTIMATE RETRO ARCADE // VIRTUAL CREDITS ONLY (NO CASH VALUE) // OFFLINE PWA
+    </footer>
+  </div>
+
+  <!-- IN-PAGE CONFIRMATION MODAL (No window.confirm/alert) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="panel-title" id="modal-title">CONFIRM</div>
+      <p id="modal-body" style="font-size:10px; line-height:1.8; margin-bottom:18px;"></p>
+      <div class="controls-row">
+        <button class="btn-arcade btn-dark" id="modal-cancel" type="button">CANCEL</button>
+        <button class="btn-arcade btn-red" id="modal-confirm" type="button">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT DATA MODAL -->
+  <div id="import-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="panel-title">IMPORT SAVE JSON</div>
+      <textarea id="import-textarea" rows="6" style="width:100%; background:#040B14; color:var(--paper); border:2px solid var(--cyan); padding:8px; font-family:monospace; margin-bottom:12px;" placeholder="Paste exported save JSON here..."></textarea>
+      <div class="controls-row">
+        <button class="btn-arcade btn-dark" id="import-cancel" type="button">CANCEL</button>
+        <button class="btn-arcade btn-green" id="import-confirm" type="button">LOAD SAVE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

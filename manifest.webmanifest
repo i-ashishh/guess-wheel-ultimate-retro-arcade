@@ -1,0 +1,18 @@
+{
+  "name": "GUESS//WHEEL: THE ULTIMATE RETRO ARCADE",
+  "short_name": "GUESS//WHEEL",
+  "description": "A retro-inspired trivia arcade game featuring a six-sector answer wheel, knowledge challenges, virtual credits, streaks, multipliers and skill-based wheel stopping.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05080F",
+  "theme_color": "#00F0FF",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
